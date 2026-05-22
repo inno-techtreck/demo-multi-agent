@@ -1,0 +1,297 @@
+<mxfile host="app.diagrams.net" agent="claude-code" version="22.0.0">
+  <diagram id="page-arch" name="Architecture">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Demo Multi-Agent — Architecture" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="10" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user" value="Utilizator (REPL in main.py)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="50" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="manager" value="&lt;b&gt;Manager&lt;/b&gt;&lt;br&gt;CodeAgent (smolagents)&lt;br&gt;tools=[ ]&amp;nbsp;·&amp;nbsp;max_steps=4&lt;br&gt;&lt;i&gt;planifica · deleaga · sintetizeaza&lt;/i&gt;&lt;br&gt;emite cod Python care apeleaza specialistii ca functii" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="570" y="170" width="360" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="math_agent" value="&lt;b&gt;math_agent&lt;/b&gt;&lt;br&gt;ToolCallingAgent · max_steps=5&lt;br&gt;&lt;i&gt;Math specialist&lt;/i&gt;&lt;br&gt;evalueaza expresii aritmetice&lt;br&gt;NU acceseaza filesystem" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="230" y="360" width="300" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="file_agent" value="&lt;b&gt;file_agent&lt;/b&gt;&lt;br&gt;ToolCallingAgent · max_steps=5&lt;br&gt;&lt;i&gt;Filesystem specialist&lt;/i&gt;&lt;br&gt;listeaza dir-uri + citeste fisiere text&lt;br&gt;NU face math" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="950" y="360" width="300" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="calculate" value="&lt;b&gt;calculate(expression)&lt;/b&gt;&lt;br&gt;AST-based safe eval&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;+ - * / ** unary-&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="550" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="list_directory" value="&lt;b&gt;list_directory(subpath)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;name · type · size_bytes&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="550" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="read_file" value="&lt;b&gt;read_file(name, max_chars)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;utf-8 · default 5000 chars&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="985" y="550" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="write_file" value="&lt;b&gt;write_file(name, content)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;create-only · FileExistsError&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="550" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="safe" value="&lt;b&gt;_safe(subpath)&lt;/b&gt;&lt;br&gt;resolve()&amp;nbsp;+&amp;nbsp;is_relative_to(WORKSPACE)&lt;br&gt;&lt;i&gt;path traversal guard&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="900" y="660" width="320" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="workspace" value="WORKSPACE — ./demo_data/  (sandbox)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="820" y="760" width="560" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="lorem" value="lorem.txt&lt;br&gt;&lt;font color=&quot;#888&quot;&gt;57 B&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="850" y="810" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="notes.md&lt;br&gt;&lt;font color=&quot;#888&quot;&gt;55 B&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="810" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="numbers" value="numbers.txt&lt;br&gt;&lt;font color=&quot;#888&quot;&gt;692 B · 1..200&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="810" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="litellm" value="&lt;b&gt;LiteLLMModel&lt;/b&gt;&lt;br&gt;model_id=&lt;br&gt;ollama_chat/qwen2.5:7b&lt;br&gt;api_base=&lt;br&gt;http://localhost:11434" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="180" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama" value="&lt;b&gt;Ollama server&lt;/b&gt;&lt;br&gt;localhost:11434&lt;br&gt;qwen2.5:7b (local)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="180" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend" value="&lt;b&gt;Legenda&lt;/b&gt;&lt;br&gt;&lt;br&gt;Mov = utilizator (REPL)&lt;br&gt;Albastru = agenti (smolagents)&lt;br&gt;Verde = tools (@tool)&lt;br&gt;Portocaliu = path guard&lt;br&gt;Galben = sandbox FS&lt;br&gt;Rosu = LLM stack (Ollama)&lt;br&gt;&lt;br&gt;— Linie continua: apel / data&lt;br&gt;- - Linie punctata: dependenta partajata&lt;br&gt;&lt;br&gt;&lt;b&gt;Manager (CodeAgent)&lt;/b&gt; emite cod Python&lt;br&gt;si apeleaza specialistii ca functii.&lt;br&gt;&lt;b&gt;Workers (ToolCallingAgent)&lt;/b&gt; emit&lt;br&gt;JSON tool calls catre tools." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="40" width="180" height="320" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_user_manager" value="prompt" style="endArrow=classic;html=1;fontSize=11;exitX=0.45;exitY=1;entryX=0.45;entryY=0;" edge="1" parent="1" source="user" target="manager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_manager_user" value="raspuns final" style="endArrow=classic;html=1;fontSize=11;exitX=0.6;exitY=0;entryX=0.6;entryY=1;" edge="1" parent="1" source="manager" target="user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_manager_math" value="delegate (Python call)&#10;math_agent('...')" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="manager" target="math_agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_manager_file" value="delegate (Python call)&#10;file_agent('...')" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="manager" target="file_agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_math_calc" value="JSON tool call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="math_agent" target="calculate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_file_ls" value="JSON tool call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="file_agent" target="list_directory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_file_read" value="JSON tool call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="file_agent" target="read_file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_file_write" value="JSON tool call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="file_agent" target="write_file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ls_safe" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="list_directory" target="safe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_read_safe" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="read_file" target="safe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_write_safe" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="write_file" target="safe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_safe_ws" value="resolved path" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="safe" target="workspace">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_litellm_ollama" value="HTTP POST&#10;/api/chat" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="litellm" target="ollama">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mgr_llm" value="shared LLM" style="endArrow=none;html=1;dashed=1;fontSize=10;strokeColor=#b85450;" edge="1" parent="1" source="manager" target="litellm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_math_llm" style="endArrow=none;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="math_agent" target="litellm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_file_llm" style="endArrow=none;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="file_agent" target="litellm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note_didactic" value="&lt;b&gt;Punctul didactic:&lt;/b&gt; toti cei 3 agenti ruleaza pe ACELASI LLM (qwen2.5:7b). Diferenta de comportament vine din &lt;i&gt;system prompt + tools&lt;/i&gt;, nu din modele diferite." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="490" width="180" height="120" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-flows" name="Workflows">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="ftitle" value="Workflows — cum alege Manager-ul intre specialisti" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="10" width="740" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w1_band" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#cccccc;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="1460" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_hdr" value="&lt;b&gt;Workflow 1 — &quot;Cat fac 47 * 83 + 12?&quot;&lt;/b&gt;&amp;nbsp;&amp;nbsp;(pur matematic → un singur specialist)" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="900" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w1_user" value="Utilizator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="140" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_mgr" value="Manager&lt;br&gt;(CodeAgent)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="140" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_math" value="math_agent&lt;br&gt;(ToolCallingAgent)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="140" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_calc" value="calculate(&quot;47*83+12&quot;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="140" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_result" value="&lt;b&gt;3913&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="150" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w1_e1" value="1. prompt" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w1_user" target="w1_mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_e2" value="2. delegeaza (Python)&#10;math_agent('expr 47*83+12')" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w1_mgr" target="w1_math">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_e3" value="3. JSON tool call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w1_math" target="w1_calc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_e4" value="4. eval AST" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w1_calc" target="w1_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_back" value="5. bubble back: math_agent → Manager → Utilizator" style="endArrow=classic;html=1;dashed=1;fontSize=11;strokeColor=#6c8ebf;exitX=0.5;exitY=1;entryX=0.5;entryY=1;curved=1;" edge="1" parent="1" source="w1_result" target="w1_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="250" />
+              <mxPoint x="130" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="w2_band" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#cccccc;" vertex="1" parent="1">
+          <mxGeometry x="20" y="320" width="1460" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_hdr" value="&lt;b&gt;Workflow 2 — &quot;Listeaza fisierele din workspace.&quot;&lt;/b&gt;&amp;nbsp;&amp;nbsp;(pur filesystem → un singur specialist)" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="900" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w2_user" value="Utilizator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="400" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_mgr" value="Manager&lt;br&gt;(CodeAgent)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="400" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_file" value="file_agent&lt;br&gt;(ToolCallingAgent)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="400" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_ls" value="list_directory(&quot;&quot;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="400" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_result" value="&lt;b&gt;lorem.txt · notes.md · numbers.txt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="400" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w2_e1" value="1. prompt" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w2_user" target="w2_mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_e2" value="2. delegeaza (Python)&#10;file_agent('list workspace')" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w2_mgr" target="w2_file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_e3" value="3. JSON tool call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w2_file" target="w2_ls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_e4" value="4. _safe() + iterdir" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w2_ls" target="w2_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w2_back" value="5. bubble back: file_agent → Manager → Utilizator" style="endArrow=classic;html=1;dashed=1;fontSize=11;strokeColor=#6c8ebf;exitX=0.5;exitY=1;entryX=0.5;entryY=1;curved=1;" edge="1" parent="1" source="w2_result" target="w2_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="510" />
+              <mxPoint x="130" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="w3_band" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#cccccc;" vertex="1" parent="1">
+          <mxGeometry x="20" y="580" width="1460" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_hdr" value="&lt;b&gt;Workflow 3 — &quot;Calculeaza suma numerelor din numbers.txt.&quot;&lt;/b&gt;&amp;nbsp;&amp;nbsp;(combinat → chaining intre AMBII specialisti)" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="1200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w3_user" value="Utilizator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_mgr1" value="Manager&lt;br&gt;step A: plan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="210" y="660" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_file" value="file_agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="660" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_read" value="read_file(&quot;numbers.txt&quot;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="590" y="660" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_mgr2" value="Manager&lt;br&gt;step B: replan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="660" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_math" value="math_agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="660" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_calc" value="calculate(&quot;1+2+...+200&quot;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="660" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_result" value="&lt;b&gt;20100&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="780" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w3_e1" value="1. prompt" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w3_user" target="w3_mgr1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_e2" value="2. delegate&#10;file_agent('read numbers.txt')" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="w3_mgr1" target="w3_file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_e3" value="3. JSON tool call" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="w3_file" target="w3_read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_e4" value="4. return text&#10;(1..200 cu \n)" style="endArrow=classic;html=1;dashed=1;fontSize=10;strokeColor=#82b366;" edge="1" parent="1" source="w3_read" target="w3_mgr2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_e5" value="5. delegate&#10;math_agent('sum 1..200')" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="w3_mgr2" target="w3_math">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_e6" value="6. JSON tool call" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="w3_math" target="w3_calc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_e7" value="7. eval AST" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="w3_calc" target="w3_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3_back" value="8. bubble back: math_agent → Manager → Utilizator" style="endArrow=classic;html=1;dashed=1;fontSize=11;strokeColor=#6c8ebf;exitX=0;exitY=0.5;entryX=0.5;entryY=1;curved=1;" edge="1" parent="1" source="w3_result" target="w3_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="w3_note" value="&lt;b&gt;De ce conteaza W3:&lt;/b&gt; Manager-ul nu poate satisface cererea cu un singur specialist. Dupa ce primeste continutul de la file_agent, &lt;i&gt;replanifica&lt;/i&gt; si deleaga partea aritmetica la math_agent. Asta e demonstratia ca tool-urile sunt impartite exclusiv si routing-ul e vizibil in logs." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="840" width="1400" height="60" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
