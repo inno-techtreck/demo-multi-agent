@@ -294,4 +294,179 @@
       </root>
     </mxGraphModel>
   </diagram>
+
+  <diagram id="page-arch-mcp" name="Architecture v2 (MCP)">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="v2_title" value="Demo Multi-Agent — Architecture v2 (MCP integration)" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="10" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_changes" value="&lt;b&gt;Modificari fata de v1:&lt;/b&gt;&lt;br&gt;&amp;nbsp;· model upgrade: qwen2.5:7b → &lt;b&gt;qwen2.5:14b&lt;/b&gt;&lt;br&gt;&amp;nbsp;· file_agent: ToolCallingAgent → &lt;b&gt;CodeAgent&lt;/b&gt; (poate inlantui list/read/write in cod Python)&lt;br&gt;&amp;nbsp;· tool nou: &lt;b&gt;write_file&lt;/b&gt; (create-only, sandboxed)&lt;br&gt;&amp;nbsp;· agent nou: &lt;b&gt;web_agent&lt;/b&gt; (CodeAgent) cu tools provenite dintr-un &lt;b&gt;MCP server extern&lt;/b&gt;&lt;br&gt;&amp;nbsp;· integrare MCP via &lt;b&gt;ToolCollection.from_mcp&lt;/b&gt; (stdio transport, proces uvx mcp-server-fetch)&lt;br&gt;&amp;nbsp;· manager: managed_agents=[math_agent, file_agent, &lt;b&gt;web_agent&lt;/b&gt;], max_steps 4 → 6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="50" width="700" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_legend" value="&lt;b&gt;Legenda&lt;/b&gt;&lt;br&gt;&lt;br&gt;Mov = utilizator (REPL)&lt;br&gt;Albastru = agenti (smolagents)&lt;br&gt;Verde = tools locale (@tool)&lt;br&gt;Verde inchis = tools MCP (externe)&lt;br&gt;Portocaliu = path guard&lt;br&gt;Galben = sandbox FS&lt;br&gt;Rosu = LLM stack (Ollama)&lt;br&gt;Gri = proces extern (MCP)&lt;br&gt;&lt;br&gt;— Linie continua: apel / data&lt;br&gt;- - Linie punctata: dependenta partajata&lt;br&gt;&lt;br&gt;&lt;b&gt;NOU in v2:&lt;/b&gt; orice element cu&lt;br&gt;eticheta &amp;quot;NOU&amp;quot; sau marcaj rosu." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="50" width="180" height="320" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_user" value="Utilizator (REPL in main.py)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="780" y="50" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_manager" value="&lt;b&gt;Manager&lt;/b&gt;&lt;br&gt;CodeAgent (smolagents)&lt;br&gt;tools=[ ]&amp;nbsp;·&amp;nbsp;&lt;b&gt;max_steps=6&lt;/b&gt;&lt;br&gt;&lt;i&gt;planifica · deleaga · sintetizeaza&lt;/i&gt;&lt;br&gt;managed_agents = [math_agent, file_agent, &lt;b&gt;web_agent&lt;/b&gt;]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="200" width="360" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_math_agent" value="&lt;b&gt;math_agent&lt;/b&gt;&lt;br&gt;ToolCallingAgent · max_steps=5&lt;br&gt;&lt;i&gt;Math specialist&lt;/i&gt;&lt;br&gt;evalueaza expresii aritmetice&lt;br&gt;NU acceseaza filesystem / web" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="400" width="280" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_file_agent" value="&lt;b&gt;file_agent&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#b85450&quot;&gt;[SCHIMBAT]&lt;/font&gt;&lt;br&gt;&lt;b&gt;CodeAgent&lt;/b&gt; · max_steps=5&lt;br&gt;&lt;i&gt;Filesystem specialist&lt;/i&gt;&lt;br&gt;list + read + &lt;b&gt;write&lt;/b&gt; fisiere text&lt;br&gt;poate inlantui tool-urile in cod Python&lt;br&gt;NU face math / web" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="400" width="360" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_web_agent" value="&lt;b&gt;web_agent&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#b85450&quot;&gt;[NOU]&lt;/font&gt;&lt;br&gt;CodeAgent · max_steps=5&lt;br&gt;&lt;i&gt;Web fetcher (MCP-backed)&lt;/i&gt;&lt;br&gt;tools = *fetch_tools.tools&lt;br&gt;(provenite din MCP server extern)&lt;br&gt;NU face math / FS local" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="400" width="280" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_calculate" value="&lt;b&gt;calculate(expression)&lt;/b&gt;&lt;br&gt;AST-based safe eval&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;+ - * / ** unary-&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="600" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_list_directory" value="&lt;b&gt;list_directory(subpath)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;name · type · size_bytes&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="610" y="600" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_read_file" value="&lt;b&gt;read_file(name, max_chars)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;utf-8 · default 5000 chars&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="600" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_write_file" value="&lt;b&gt;write_file(name, content)&lt;/b&gt;&amp;nbsp;&lt;font color=&quot;#b85450&quot;&gt;[NOU]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;create-only · FileExistsError&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="600" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_mcp_tools" value="&lt;b&gt;fetch tool(s)&lt;/b&gt;&amp;nbsp;&lt;font color=&quot;#b85450&quot;&gt;[NOU · MCP]&lt;/font&gt;&lt;br&gt;ex: fetch(url, max_length, ...)&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;returneaza HTML→markdown&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9ac08d;strokeColor=#3a6b2d;fontColor=#0a2a05;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="600" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_tool_collection" value="&lt;b&gt;ToolCollection.from_mcp&lt;/b&gt;&amp;nbsp;&lt;font color=&quot;#b85450&quot;&gt;[NOU]&lt;/font&gt;&lt;br&gt;context manager smolagents&lt;br&gt;&lt;i&gt;descopera tool-urile expuse de server&lt;br&gt;si le wrapeaza ca @tool locale&lt;/i&gt;&lt;br&gt;trust_remote_code=True" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="720" width="240" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_mcp_server" value="&lt;b&gt;MCP server: mcp-server-fetch&lt;/b&gt;&amp;nbsp;&lt;font color=&quot;#b85450&quot;&gt;[NOU]&lt;/font&gt;&lt;br&gt;proces extern (uvx)&lt;br&gt;&lt;b&gt;StdioServerParameters&lt;/b&gt;&lt;br&gt;command=&amp;quot;uvx&amp;quot;&lt;br&gt;args=[&amp;quot;mcp-server-fetch&amp;quot;]&lt;br&gt;&lt;i&gt;transport: stdio (stdin/stdout JSON-RPC)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="850" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_internet" value="&lt;b&gt;Internet&lt;/b&gt;&lt;br&gt;HTTP(S) GET" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="1000" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_safe" value="&lt;b&gt;_safe(subpath)&lt;/b&gt;&lt;br&gt;resolve()&amp;nbsp;+&amp;nbsp;is_relative_to(WORKSPACE)&lt;br&gt;&lt;i&gt;path traversal guard&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="720" width="500" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_workspace" value="WORKSPACE — ./demo_data/  (sandbox)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="820" width="690" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_lorem" value="lorem.txt&lt;br&gt;&lt;font color=&quot;#888&quot;&gt;57 B&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="870" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_notes" value="notes.md&lt;br&gt;&lt;font color=&quot;#888&quot;&gt;55 B&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="870" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_numbers" value="numbers.txt&lt;br&gt;&lt;font color=&quot;#888&quot;&gt;692 B · 1..200&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="960" y="870" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_movie" value="movie.md&amp;nbsp;&lt;font color=&quot;#b85450&quot;&gt;[NOU]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#888&quot;&gt;output generat de file_agent / web_agent&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="870" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_litellm" value="&lt;b&gt;LiteLLMModel&lt;/b&gt;&lt;br&gt;model_id=&lt;br&gt;&lt;b&gt;ollama_chat/qwen2.5:14b&lt;/b&gt;&amp;nbsp;&lt;font color=&quot;#b85450&quot;&gt;[UPGRADE]&lt;/font&gt;&lt;br&gt;api_base=&lt;br&gt;http://localhost:11434" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="200" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_ollama" value="&lt;b&gt;Ollama server&lt;/b&gt;&lt;br&gt;localhost:11434&lt;br&gt;qwen2.5:14b (local)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_didactic" value="&lt;b&gt;Punctul didactic v2:&lt;/b&gt; toti cei 4 agenti ruleaza pe ACELASI LLM (qwen2.5:14b). Diferenta de comportament vine din &lt;i&gt;system prompt + tools&lt;/i&gt;. Tool-urile pot fi &lt;b&gt;locale&lt;/b&gt; (@tool in tools.py) sau pot proveni dintr-un &lt;b&gt;server MCP&lt;/b&gt; extern, importate uniform prin ToolCollection." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="200" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_e_user_manager" value="prompt" style="endArrow=classic;html=1;fontSize=11;exitX=0.45;exitY=1;entryX=0.45;entryY=0;" edge="1" parent="1" source="v2_user" target="v2_manager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_manager_user" value="raspuns final" style="endArrow=classic;html=1;fontSize=11;exitX=0.6;exitY=0;entryX=0.6;entryY=1;" edge="1" parent="1" source="v2_manager" target="v2_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_e_manager_math" value="delegate (Python call)&#10;math_agent('...')" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="v2_manager" target="v2_math_agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_manager_file" value="delegate (Python call)&#10;file_agent('...')" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="v2_manager" target="v2_file_agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_manager_web" value="delegate (Python call)&#10;web_agent('fetch URL ...')" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="v2_manager" target="v2_web_agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_e_math_calc" value="JSON tool call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="v2_math_agent" target="v2_calculate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_file_ls" value="Python call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="v2_file_agent" target="v2_list_directory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_file_read" value="Python call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="v2_file_agent" target="v2_read_file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_file_write" value="Python call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="v2_file_agent" target="v2_write_file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_web_fetch" value="Python call" style="endArrow=classic;html=1;fontSize=11;" edge="1" parent="1" source="v2_web_agent" target="v2_mcp_tools">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_e_fetch_collection" value="wrappers @tool" style="endArrow=classic;html=1;fontSize=10;dashed=1;" edge="1" parent="1" source="v2_mcp_tools" target="v2_tool_collection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_collection_server" value="JSON-RPC stdio&#10;list_tools / call_tool" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="v2_tool_collection" target="v2_mcp_server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_server_net" value="HTTP(S) GET" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="v2_mcp_server" target="v2_internet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_e_ls_safe" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="v2_list_directory" target="v2_safe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_read_safe" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="v2_read_file" target="v2_safe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_write_safe" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="v2_write_file" target="v2_safe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_safe_ws" value="resolved path" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="v2_safe" target="v2_workspace">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_e_litellm_ollama" value="HTTP POST&#10;/api/chat" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="v2_litellm" target="v2_ollama">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2_e_mgr_llm" value="shared LLM" style="endArrow=none;html=1;dashed=1;fontSize=10;strokeColor=#b85450;" edge="1" parent="1" source="v2_manager" target="v2_litellm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_math_llm" style="endArrow=none;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="v2_math_agent" target="v2_litellm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_file_llm" style="endArrow=none;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="v2_file_agent" target="v2_litellm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_e_web_llm" style="endArrow=none;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="v2_web_agent" target="v2_litellm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
 </mxfile>
